@@ -1,0 +1,42 @@
+{
+  "name": "katcha-vue3",
+  "version": "0.4.2",
+  "description": "Katcha vue3 component",
+  "author": "Katcha team and contributors",
+  "homepage": "https://docs.katcha.eu/plugins",
+  "organization": "Katcha",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "rm -rf dist && rollup -c",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "katcha",
+    "captcha",
+    "component",
+    "vue3",
+    "vue3-component"
+  ],
+  "main": "dist/katcha-vue3.ssr.js",
+  "browser": "dist/katcha-vue3.esm.js",
+  "module": "dist/katcha-vue3.esm.js",
+  "types": "types/index.d.ts",
+  "files": [
+    "dist/*",
+    "types/*",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "vue": "^3.3.4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^4.2.3",
+    "@vue/compiler-sfc": "^3.3.4",
+    "rollup": "^3.26.2",
+    "rollup-plugin-peer-deps-external": "^2.2.4",
+    "rollup-plugin-vue": "^6.0.0",
+    "vite": "^4.4.4"
+  },
+  "dependencies": {}
+}
