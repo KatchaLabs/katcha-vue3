@@ -134,30 +134,34 @@ var script = {
       });
     },
     loadScript(url) {
-      var my_script = document.head.querySelector("#katcha-script");
-      let script = my_script || document.createElement("script");
-      script.src = url;
-      script.id = "katcha-script";
-      script.defer = true;
-      if (!my_script) {
-        window.katchaWidgetLoading = new Promise((resolve, reject) => {
-          script.onload = () => {
-            // resolve();
-            this.initialize();
-          };
-
-          script.onerror = () => {
-            this.$emit("onError");
-            reject();
-          };
-        });
-      }
-      if (my_script) {
+      if (window.katcha) {
         this.initialize();
+        return;
       }
-      if (!my_script) {
-        document.head.appendChild(script);
+      let script = document.head.querySelector("#katcha-script");
+      if (!script || !window.katchaWidgetLoading) {
+        const isNew = !script;
+        if (isNew) {
+          script = document.createElement("script");
+          script.src = url;
+          script.id = "katcha-script";
+          script.defer = true;
+        }
+        window.katchaWidgetLoading = new Promise((resolve, reject) => {
+          script.addEventListener("load", resolve, { once: true });
+          script.addEventListener("error", () => {
+            script.remove();
+            delete window.katchaWidgetLoading;
+            reject(new Error("Failed to load the Katcha widget"));
+          }, { once: true });
+        });
+        if (isNew) document.head.appendChild(script);
       }
+      window.katchaWidgetLoading
+        .then(() => {
+          if (document.getElementById(this.id)) this.initialize();
+        })
+        .catch(error => this.$emit("onError", error));
     },
     initialize() {
       this.loadCaptcha();

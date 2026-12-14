@@ -1,8 +1,9 @@
 {
-  "name": "katcha-vue3",
-  "version": "0.4.2",
+  "name": "@katcha/vue3",
+  "publishConfig": { "access": "public" },
+  "version": "0.4.3",
   "description": "Katcha vue3 component",
-  "author": "Katcha team and contributors",
+  "author": "Katcha",
   "homepage": "https://docs.katcha.eu/plugins",
   "organization": "Katcha",
   "license": "MIT",

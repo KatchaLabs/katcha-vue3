@@ -6,7 +6,7 @@ Katcha Component Library for Vue3.
 
 You can install this library via npm with:
 
-- `npm i katcha-vue3`
+- `npm i @katcha/vue3`
 
 #### Usage
 
@@ -14,7 +14,7 @@ You can install this library via npm with:
 
 ```javascript
 <script setup>
-import katchaVue3 from "katcha-vue3";
+import katchaVue3 from "@katcha/vue3";
 
 function callbackDef() {
 // This function would be called after solving captcha
@@ -52,7 +52,7 @@ function expired_callbackDef() {
 </template>
 
 <script>
-import katchaVue3 from "katcha-vue3";
+import katchaVue3 from "@katcha/vue3";
 import { ref } from 'vue'
 
 export default {
@@ -95,7 +95,7 @@ export default {
 </template>
 
 <script>
-  import katchaVue3 from "katcha-vue3";
+  import katchaVue3 from "@katcha/vue3";
   import { ref } from 'vue'
 
   export default {
